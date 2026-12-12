@@ -1,0 +1,126 @@
+name: Probar script en Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probar:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sistema y sintaxis
+        shell: powershell
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force -Path resultados | Out-Null
+          $o = @()
+          $o += "PowerShell: $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition))"
+          $os = Get-CimInstance Win32_OperatingSystem
+          $o += "Windows: $($os.Caption) version $($os.Version) build $($os.BuildNumber)"
+          $o += "winget: " + [bool](Get-Command winget -ErrorAction SilentlyContinue)
+          $o += "Get-AppxPackage: " + [bool](Get-Command Get-AppxPackage -ErrorAction SilentlyContinue)
+          $o += "Get-MpComputerStatus: " + [bool](Get-Command Get-MpComputerStatus -ErrorAction SilentlyContinue)
+          $o += "Add-DnsClientDohServerAddress: " + [bool](Get-Command Add-DnsClientDohServerAddress -ErrorAction SilentlyContinue)
+          $o += "Checkpoint-Computer: " + [bool](Get-Command Checkpoint-Computer -ErrorAction SilentlyContinue)
+          $o += "Discos: " + ((Get-PSDrive -PSProvider FileSystem | ForEach-Object { $_.Name + ' libre ' + [math]::Round($_.Free/1GB,1) + ' GB' }) -join ' | ')
+          $o | Out-File resultados\sistema.txt -Encoding utf8
+          $e = $null; $t = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD\Optimizar-Windows.ps1", [ref]$t, [ref]$e)
+          if ($e.Count -gt 0) { $e | ForEach-Object { $_.Message + ' (linea ' + $_.Extent.StartLineNumber + ')' } | Out-File resultados\sintaxis.txt -Encoding utf8; exit 1 }
+          'Sintaxis correcta: 0 errores' | Out-File resultados\sintaxis.txt -Encoding utf8
+
+      - name: Simulaciones (no cambian nada)
+        shell: powershell
+        continue-on-error: true
+        run: |
+          function Correr($nombre, $parametros) {
+            $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\Optimizar-Windows.ps1') + $parametros
+            & powershell.exe @a *>&1 | Out-File -FilePath "resultados\$nombre.txt" -Encoding utf8
+          }
+          Correr 'sim_optimizacion' @('-Optimizar', '-QuitarXbox', '-DesactivarHibernacion', '-DesactivarIndexacion', '-MaxRendimiento', '-ReducirDefender', '-PoliticaActualizaciones', '-OptimizarDisco', '-LimpiezaProfunda', '-SeguridadExtra', '-AhorroRam', '-DesactivarOneDrive', '-Simular', '-SinPreguntas')
+          Correr 'sim_dns' @('-DnsProveedor', 'adguard', '-DnsCifrado', '-Simular', '-SinPreguntas')
+          Correr 'sim_reparar_red' @('-Reparar', 'red', '-Simular', '-SinPreguntas')
+          Correr 'sim_respaldo' @('-RespaldoDestino', 'D:\respaldo_sim', '-RespaldoItems', 'documentos,escritorio,programas', '-Simular', '-SinPreguntas')
+          Correr 'sim_apps' @('-InstalarApps', 'Google.Chrome,7zip.7zip', '-Simular', '-SinPreguntas')
+
+      - name: Auditoria y solo lectura
+        shell: powershell
+        continue-on-error: true
+        run: |
+          function Correr($nombre, $parametros) {
+            $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\Optimizar-Windows.ps1') + $parametros
+            & powershell.exe @a *>&1 | Out-File -FilePath "resultados\$nombre.txt" -Encoding utf8
+          }
+          Correr 'auditoria' @('-Auditar', '-AuditarJson', "$PWD\resultados\auditoria.json", '-SinPreguntas')
+          Correr 'informe' @('-Informe', '-SinPreguntas')
+          Correr 'dispositivos' @('-Reparar', 'dispositivos', '-SinPreguntas')
+          Correr 'espacio' @('-Reparar', 'espacio', '-SinPreguntas')
+          Correr 'prueba_dns' @('-ProbarDns', 'adguard', '-SinPreguntas')
+          Correr 'respaldo_tamanos' @('-RespaldoTamanos', '-RespaldoItems', 'documentos,escritorio,descargas,favoritos', '-RespaldoDestino', 'D:\respaldo', '-SinPreguntas')
+          Correr 'exportar_apps' @('-ExportarApps', "$PWD\resultados\apps.json", '-SinPreguntas')
+
+      - name: Cambios reales y deshacer (la maquina se descarta al terminar)
+        shell: powershell
+        continue-on-error: true
+        run: |
+          function Correr($nombre, $parametros) {
+            $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\Optimizar-Windows.ps1') + $parametros
+            & powershell.exe @a *>&1 | Out-File -FilePath "resultados\$nombre.txt" -Encoding utf8
+          }
+          Correr 'real_optimizacion' @('-Optimizar', '-DesactivarHibernacion', '-DesactivarIndexacion', '-MaxRendimiento', '-ReducirDefender', '-PoliticaActualizaciones', '-LimpiezaProfunda', '-SeguridadExtra', '-AhorroRam', '-OmitirPuntoRestauracion', '-SinPreguntas')
+          $estado = "$env:ProgramData\OptimizadorWindows\estado.json"
+          if (Test-Path $estado) { Copy-Item $estado resultados\estado_despues_de_optimizar.json }
+          Correr 'real_corregir_seguridad' @('-CorregirSeguridad', '-OmitirPuntoRestauracion', '-SinPreguntas')
+          Correr 'real_reparar_reloj' @('-Reparar', 'reloj', '-SinPreguntas')
+          Correr 'real_reparar_spooler' @('-Reparar', 'spooler', '-SinPreguntas')
+          Correr 'real_reparar_winupdate' @('-Reparar', 'winupdate', '-SinPreguntas')
+          Correr 'real_reparar_iconos' @('-Reparar', 'iconos', '-SinPreguntas')
+          New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\Documents\prueba" | Out-Null
+          'archivo de prueba' | Out-File "$env:USERPROFILE\Documents\prueba\a.txt"
+          Correr 'real_respaldo' @('-RespaldoDestino', 'D:\respaldo', '-RespaldoItems', 'documentos,programas,favoritos,wifi,licencia', '-SinPreguntas')
+          Get-ChildItem D:\respaldo -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length | Out-File resultados\respaldo_arbol.txt -Encoding utf8
+          Correr 'real_dns_aplicar_adguard' @('-DnsProveedor', 'adguard', '-Simular', '-SinPreguntas')
+          Correr 'real_restaurar_todo' @('-Restaurar', '-SinPreguntas')
+          Correr 'real_historial_despues' @('-Informe', '-SinPreguntas')
+
+      - name: Capturas de pantalla en tema claro y oscuro
+        shell: powershell
+        continue-on-error: true
+        run: |
+          foreach ($tema in @(@('claro', 1), @('oscuro', 0))) {
+            $k = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+            if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }
+            Set-ItemProperty -Path $k -Name AppsUseLightTheme -Value $tema[1] -Type DWord
+            Set-ItemProperty -Path $k -Name SystemUsesLightTheme -Value $tema[1] -Type DWord
+            $dir = "$PWD\resultados\capturas_$($tema[0])"
+            $a = @('-NoProfile', '-STA', '-ExecutionPolicy', 'Bypass', '-File', '.\Optimizar-Windows.ps1', '-CapturarPantallas', $dir, '-CapturarJson', "$PWD\resultados\auditoria.json")
+            & powershell.exe @a *>&1 | Out-File -FilePath "resultados\capturas_$($tema[0]).txt" -Encoding utf8
+          }
+
+      - name: Resumen de errores y avisos
+        if: always()
+        shell: powershell
+        run: |
+          $lineas = @()
+          Get-ChildItem resultados\*.txt | ForEach-Object {
+            $err = @(Select-String -Path $_.FullName -Pattern '\[error\]').Count
+            $avi = @(Select-String -Path $_.FullName -Pattern '\[aviso\]').Count
+            $lineas += ("{0}: {1} errores, {2} avisos" -f $_.Name, $err, $avi)
+          }
+          $lineas | Out-File resultados\resumen.txt -Encoding utf8
+
+      - name: Publicar resultados en la rama resultados
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "pruebas"
+          git config user.email "pruebas@users.noreply.github.com"
+          git switch --orphan resultados
+          git add -f resultados
+          git commit -m "Resultados de la corrida ${{ github.run_id }}"
+          git push -f origin resultados
