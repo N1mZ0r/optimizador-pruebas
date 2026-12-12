@@ -1,0 +1,8 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Dispositivos con problemas (solo lectura) ===
+  [aviso]  () - estado: Error
+  Abri el Administrador de dispositivos (devmgmt.msc) para ver el codigo de error de cada uno.
+
+=== Resumen ===
+  Listo.

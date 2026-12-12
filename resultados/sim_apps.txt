@@ -1,0 +1,8 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Instalacion de aplicaciones (winget) ===
+  [simulado] Instalar Google Chrome (Google.Chrome)
+  [simulado] Instalar 7-Zip (7zip.7zip)
+
+=== Resumen ===
+  Listo.

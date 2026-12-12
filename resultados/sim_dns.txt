@@ -1,0 +1,14 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== DNS privado: AdGuard DNS ===
+  [simulado] DNS de 'Ethernet 3' -> AdGuard DNS
+  [simulado] DNS de 'Ethernet 4' -> AdGuard DNS
+  [simulado] DNS cifrado (DoH) para 94.140.14.14
+  [simulado] DNS cifrado (DoH) para 94.140.15.15
+  [simulado] DNS cifrado (DoH) para 2a10:50c0::ad1:ff
+  [simulado] DNS cifrado (DoH) para 2a10:50c0::ad2:ff
+  [simulado] Vaciar la cache DNS
+  Listo. Usa la prueba de bloqueo o abri una pagina con muchos anuncios para comprobarlo.
+
+=== Resumen ===
+  Listo.

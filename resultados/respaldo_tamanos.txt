@@ -1,0 +1,12 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Respaldo: cuanto ocupa lo elegido ===
+  documentos        0.00 GB   C:\Users\runneradmin\Documents
+  escritorio        0.00 GB   C:\Users\runneradmin\Desktop
+  descargas         0.00 GB   C:\Users\runneradmin\Downloads
+  favoritos            0 archivos de marcadores
+  TOTAL aproximado: 0.00 GB
+  Espacio libre en el destino: 147.02 GB
+
+=== Resumen ===
+  Listo.

@@ -1,0 +1,8 @@
+﻿PowerShell: 5.1.26100.33822 (Desktop)
+Windows: Microsoft Windows Server 2025 Datacenter version 10.0.26100 build 26100
+winget: True
+Get-AppxPackage: True
+Get-MpComputerStatus: True
+Add-DnsClientDohServerAddress: True
+Checkpoint-Computer: True
+Discos: C libre 29.8 GB | D libre 147 GB

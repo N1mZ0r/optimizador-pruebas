@@ -1,0 +1,9 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Limpiar la cola de impresión ===
+  [ok] Detener la cola de impresion
+  [ok] Borrar los trabajos atascados
+  [ok] Iniciar la cola de impresion
+
+=== Resumen ===
+  Listo.

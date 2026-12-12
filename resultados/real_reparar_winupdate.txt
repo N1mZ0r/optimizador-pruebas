@@ -1,0 +1,10 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Restablecer Windows Update ===
+  [ok] Detener los servicios de Windows Update
+  [error] Renombrar SoftwareDistribution y catroot2 (quedan como .old) -> Access to the path 'C:\Windows\SoftwareDistribution' is denied.
+  [ok] Iniciar los servicios
+  Abri Configuracion > Windows Update y busca actualizaciones de nuevo.
+
+=== Resumen ===
+  Listo.

@@ -1,0 +1,4 @@
+﻿Tema oscuro: False
+Escala DPI: 1
+Tamano de la ventana: 1040 x 788
+Pantalla: 1024 x 768

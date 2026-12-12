@@ -1,0 +1,9 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Reparar la conexión de red ===
+  [simulado] Restablecer Winsock
+  [simulado] Restablecer la pila TCP/IP
+  [simulado] Vaciar la cache DNS
+
+=== Resumen ===
+  Listo.

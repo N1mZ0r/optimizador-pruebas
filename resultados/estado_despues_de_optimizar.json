@@ -1,0 +1,399 @@
+﻿{
+    "caracteristicas":  [
+
+                        ],
+    "defender":  {
+                     "ScanAvgCPULoadFactor":  5,
+                     "EnableLowCpuPriority":  false,
+                     "ScanOnlyIfIdleEnabled":  true,
+                     "PUAProtection":  0
+                 },
+    "servicios":  [
+                      {
+                          "Nombre":  "DiagTrack",
+                          "Inicio":  4,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "dmwappushservice",
+                          "Inicio":  3,
+                          "Retrasado":  1
+                      },
+                      {
+                          "Nombre":  "RemoteRegistry",
+                          "Inicio":  2,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "MapsBroker",
+                          "Inicio":  4,
+                          "Retrasado":  1
+                      },
+                      {
+                          "Nombre":  "lfsvc",
+                          "Inicio":  3,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "WMPNetworkSvc",
+                          "Inicio":  3,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "WerSvc",
+                          "Inicio":  3,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "wisvc",
+                          "Inicio":  3,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "XblAuthManager",
+                          "Inicio":  3,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "WalletService",
+                          "Inicio":  3,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "SEMgrSvc",
+                          "Inicio":  3,
+                          "Retrasado":  0
+                      },
+                      {
+                          "Nombre":  "WSearch",
+                          "Inicio":  4,
+                          "Retrasado":  1
+                      }
+                  ],
+    "base":  {
+                 "Fecha":  "2026-12-12 23:12",
+                 "RamUsadaGB":  3.2,
+                 "RamTotalGB":  16,
+                 "Procesos":  138,
+                 "ArranqueSeg":  null,
+                 "LibreGB":  29.7,
+                 "Inicio":  3
+             },
+    "tareas":  [
+
+               ],
+    "dohServidores":  [
+
+                      ],
+    "hibernacion":  null,
+    "energia":  "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+    "registro":  [
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+                         "Nombre":  "AllowTelemetry",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  0
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+                         "Nombre":  "DisableWindowsConsumerFeatures",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+                         "Nombre":  "DODownloadMode",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+                         "Nombre":  "Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+                         "Nombre":  "GlobalUserDisabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                         "Nombre":  "EnableTransparency",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  1
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                         "Nombre":  "TaskbarAnimations",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  0
+                     },
+                     {
+                         "Ruta":  "HKCU:\\System\\GameConfigStore",
+                         "Nombre":  "GameDVR_Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+                         "Nombre":  "AllowGameDVR",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SilentInstalledAppsEnabled",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  1
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "ContentDeliveryAllowed",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  0
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "OemPreInstalledAppsEnabled",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  1
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "PreInstalledAppsEnabled",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  1
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SoftLandingEnabled",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  1
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SystemPaneSuggestionsEnabled",
+                         "Existia":  true,
+                         "Tipo":  "DWord",
+                         "Valor":  1
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SubscribedContent-338387Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SubscribedContent-338388Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SubscribedContent-338389Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SubscribedContent-338393Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SubscribedContent-353694Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+                         "Nombre":  "SubscribedContent-353696Enabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+                         "Nombre":  "AllowNewsAndInterests",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Chat",
+                         "Nombre":  "ChatIcon",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+                         "Nombre":  "TurnOffWindowsCopilot",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
+                         "Nombre":  "MinAnimate",
+                         "Existia":  true,
+                         "Tipo":  "String",
+                         "Valor":  "0"
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+                         "Nombre":  "PreventDeviceMetadataFromNetwork",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+                         "Nombre":  "DontPromptForWindowsUpdate",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+                         "Nombre":  "DontSearchWindowsUpdate",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+                         "Nombre":  "DriverUpdateWizardWuSearchEnabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+                         "Nombre":  "ExcludeWUDriversInQualityUpdate",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+                         "Nombre":  "NoAutoRebootWithLoggedOnUsers",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+                         "Nombre":  "AUPowerManagement",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+                         "Nombre":  "BranchReadinessLevel",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+                         "Nombre":  "DeferFeatureUpdatesPeriodInDays",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+                         "Nombre":  "DeferQualityUpdatesPeriodInDays",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+                         "Nombre":  "SMB1",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+                         "Nombre":  "NoDriveTypeAutoRun",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+                         "Nombre":  "fAllowToGetHelp",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                         "Nombre":  "StartupBoostEnabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+                         "Nombre":  "BackgroundModeEnabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+                         "Nombre":  "DisableSearchBoxSuggestions",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+                         "Nombre":  "BingSearchEnabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     },
+                     {
+                         "Ruta":  "HKLM:\\SOFTWARE\\Policies\\Google\\Chrome",
+                         "Nombre":  "BackgroundModeEnabled",
+                         "Existia":  false,
+                         "Tipo":  null,
+                         "Valor":  null
+                     }
+                 ],
+    "firewall":  [
+
+                 ],
+    "dns":  [
+
+            ]
+}

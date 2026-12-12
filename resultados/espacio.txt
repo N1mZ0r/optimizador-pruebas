@@ -1,0 +1,22 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Carpetas que más espacio ocupan (solo lectura) ===
+  Calculando tamanos (puede tardar unos minutos)...
+     60.97 GB  C:\Program Files
+     29.79 GB  C:\Program Files (x86)
+      7.15 GB  C:\ProgramData
+      1.38 GB  C:\Users\runneradmin\AppData
+      0.87 GB  C:\Users\runneradmin\.rustup
+      0.17 GB  C:\Users\runneradmin\.cargo
+      0.17 GB  C:\Users\runneradmin\.dotnet
+      0.03 GB  C:\Windows\SoftwareDistribution
+      0.00 GB  C:\Users\runneradmin\Searches
+      0.00 GB  C:\Users\runneradmin\SendTo
+      0.00 GB  C:\Users\runneradmin\Saved Games
+      0.00 GB  C:\Users\runneradmin\Recent
+      0.00 GB  C:\Users\runneradmin\PrintHood
+      0.00 GB  C:\Users\runneradmin\source
+      0.00 GB  C:\Users\runneradmin\.docker
+
+=== Resumen ===
+  Listo.

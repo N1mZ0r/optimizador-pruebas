@@ -1,0 +1,68 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Restaurar cambios del script ===
+  [ok] Registro: AllowTelemetry
+  [ok] Registro: DisableWindowsConsumerFeatures
+  [ok] Registro: DODownloadMode
+  [ok] Registro: Enabled
+  [ok] Registro: GlobalUserDisabled
+  [ok] Registro: EnableTransparency
+  [ok] Registro: TaskbarAnimations
+  [ok] Registro: GameDVR_Enabled
+  [ok] Registro: AllowGameDVR
+  [ok] Registro: SilentInstalledAppsEnabled
+  [ok] Registro: ContentDeliveryAllowed
+  [ok] Registro: OemPreInstalledAppsEnabled
+  [ok] Registro: PreInstalledAppsEnabled
+  [ok] Registro: SoftLandingEnabled
+  [ok] Registro: SystemPaneSuggestionsEnabled
+  [ok] Registro: SubscribedContent-338387Enabled
+  [ok] Registro: SubscribedContent-338388Enabled
+  [ok] Registro: SubscribedContent-338389Enabled
+  [ok] Registro: SubscribedContent-338393Enabled
+  [ok] Registro: SubscribedContent-353694Enabled
+  [ok] Registro: SubscribedContent-353696Enabled
+  [ok] Registro: AllowNewsAndInterests
+  [ok] Registro: ChatIcon
+  [ok] Registro: TurnOffWindowsCopilot
+  [ok] Registro: MinAnimate
+  [ok] Registro: PreventDeviceMetadataFromNetwork
+  [ok] Registro: DontPromptForWindowsUpdate
+  [ok] Registro: DontSearchWindowsUpdate
+  [ok] Registro: DriverUpdateWizardWuSearchEnabled
+  [ok] Registro: ExcludeWUDriversInQualityUpdate
+  [ok] Registro: NoAutoRebootWithLoggedOnUsers
+  [ok] Registro: AUPowerManagement
+  [ok] Registro: BranchReadinessLevel
+  [ok] Registro: DeferFeatureUpdatesPeriodInDays
+  [ok] Registro: DeferQualityUpdatesPeriodInDays
+  [ok] Registro: SMB1
+  [ok] Registro: NoDriveTypeAutoRun
+  [ok] Registro: fAllowToGetHelp
+  [ok] Registro: StartupBoostEnabled
+  [ok] Registro: BackgroundModeEnabled
+  [ok] Registro: DisableSearchBoxSuggestions
+  [ok] Registro: BingSearchEnabled
+  [ok] Registro: BackgroundModeEnabled
+  [ok] Registro: EnableLUA
+  [ok] Registro: ConsentPromptBehaviorAdmin
+  [ok] Servicio: DiagTrack
+  [ok] Servicio: dmwappushservice
+  [ok] Servicio: RemoteRegistry
+  [ok] Servicio: MapsBroker
+  [ok] Servicio: lfsvc
+  [ok] Servicio: WMPNetworkSvc
+  [ok] Servicio: WerSvc
+  [ok] Servicio: wisvc
+  [ok] Servicio: XblAuthManager
+  [ok] Servicio: WalletService
+  [ok] Servicio: SEMgrSvc
+  [ok] Servicio: WSearch
+  [ok] Plan de energia original
+  [ok] Defender: valores originales de CPU
+  [ok] Defender: proteccion contra apps no deseadas (valor original)
+  Listo. Las apps eliminadas no se restauran con esto: reinstalalas desde Microsoft Store
+  o usa el punto de restauracion de Windows. Reinicia la PC para terminar.
+
+=== Resumen ===
+  Listo.

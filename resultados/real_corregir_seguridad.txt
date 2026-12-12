@@ -1,0 +1,106 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+Midiendo el estado actual...
+
+=== Punto de restauracion ===
+  [aviso] Se omite el punto de restauracion (modo de prueba).
+
+=== Auditoria de seguridad (solo lectura: no cambia nada) ===
+  Analizando, puede tardar uno o dos minutos ........................................
+
+--- PROBLEMAS (3) ---
+  * Control de cuentas (UAC) debilitado o apagado  [C1]
+      UAC pide confirmacion antes de cambios importantes. Requiere reiniciar para aplicar.
+      Correccion: Restablece UAC al valor recomendado [seguro]
+  * Proteccion en tiempo real apagada  [C2]
+      Defender no analiza archivos mientras los usas.
+      Correccion: Activa la proteccion en tiempo real [seguro]
+  * Inicio automatico con la contrasena guardada en texto plano
+      La contrasena esta legible en el registro. Desactiva el inicio automatico con netplwiz.
+
+--- PARA REVISAR (11) ---
+  * Firmas de Defender de hace 5 dias  [C3]
+      Las definiciones de antivirus conviene tenerlas de menos de 3 dias.
+      Correccion: Actualiza las firmas ahora [seguro]
+  * Proteccion contra alteraciones (Tamper) apagada
+      Impide que programas maliciosos apaguen Defender. Se activa a mano en Seguridad de Windows > Proteccion antivirus.
+  * Defender tiene 2 exclusion(es)
+      Las exclusiones son un truco habitual del malware, pero tambien hay legitimas (juegos, desarrollo). Quita las que no reconozcas.
+      Ruta: C:\
+      Ruta: D:\
+  * Escritorio remoto activado (con NLA)
+      Si no lo usas, desactivalo en Configuracion > Sistema > Escritorio remoto.
+  * WinRM (administracion remota) en ejecucion
+      Si no administras esta PC a distancia, conviene que este detenido.
+  * Archivo hosts con 1 entrada(s) personalizada(s)
+      Si usas una lista para bloquear publicidad es normal. Si no, revisalas.
+      10.1.0.105 runnervm97w80.p0nsfkmvhxsebbmbqfxe2cvbza.dx.internal.cloudapp.net runnervm97w80
+  * La cuenta Administrador integrada esta activa
+      Suele estar desactivada. Si no la usas, desactivala (cuidado: no lo hagas si es tu unica cuenta de administrador).
+  * 1 programa(s) en escucha sin firma digital
+      Programas escuchando conexiones sin firma digital valida. Pueden ser legitimos, pero reconoce cada uno.
+      dockerd (puertos 53) -> C:\Windows\system32\dockerd.exe
+  * 2 tarea(s) programada(s) sin firma fuera de Windows/Program Files
+      Las tareas programadas son una forma comun de que el malware se reinicie solo.
+      HostedComputeAgent -> C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+      primer -> C:\ProgramData\GitHub\Primer\primer.exe
+  * 2 servicio(s) sin firma fuera de Windows/Program Files
+      Apache -> C:\tools\Apache24\bin\httpd.exe
+      nginx -> C:\ProgramData\Chocolatey\lib\NSSM\tools\nssm.exe
+  * Secure Boot desactivado
+      Se activa desde el BIOS/UEFI. Protege contra malware que se carga antes de Windows.
+
+--- CORRECTO (21) ---
+  * Windows Update habilitado
+  * Actualizaciones al dia (ultima hace 31 dias)
+  * Sin reinicios pendientes
+  * SmartScreen activo
+  * Autorun desactivado en todas las unidades
+  * Bloqueo de apps no deseadas (PUA) activo
+  * Firewall activo en los 3 perfiles
+  * Reglas de entrada: solo programas de Windows/Program Files
+  * SMBv1 desactivado
+  * Sin carpetas compartidas propias
+  * Sin proxy configurado
+  * Administradores locales: 1
+  * Cuenta Invitado desactivada
+  * Todas las cuentas activas exigen contrasena
+  * Programas de inicio: todos firmados o de sistema
+  * Winlogon (Shell y Userinit) normal
+  * AppInit_DLLs vacio
+  * Sin suscripciones WMI persistentes
+  * Sin redirecciones de ejecucion (IFEO)
+  * Inicios de sesion fallidos en 24 h: 0
+  * Asistencia remota desactivada
+
+--- INFORMACION (2) ---
+  * LLMNR activo (endurecimiento opcional)  [C4]
+      Se usa para ataques de suplantacion en redes locales. Desactivarlo puede afectar nombres de equipos de la red de casa.
+      Correccion: Desactiva LLMNR [con efecto secundario: se elige a mano]
+  * BitLocker desactivado
+      Cifrar el disco protege ante robo fisico. Requiere TPM o configuracion especial.
+
+--- NO APLICA / NO VERIFICABLE (3) ---
+  * Servidores DNS: no se pudo verificar
+      No MSFT_DNSClientServerAddress objects found with property 'InterfaceIndex' equal to '8'.  Verify the value of the property and retry.
+  * TPM: no disponible en este equipo (no aplica)
+      Sin TPM no hay BitLocker automatico ni Windows 11 oficial. Es una limitacion del hardware, no un fallo.
+  * PowerShell 2.0: no se pudo verificar
+      You cannot call a method on a null-valued expression.
+
+===== RESULTADO =====
+  Puntaje orientativo: 73/100
+  Problemas: 3   Para revisar: 11   Correctos: 21
+  El puntaje es orientativo: revisa la configuracion, no reemplaza a un antivirus.
+  El informe completo y el inventario se incluyen cuando guardes el registro de la sesion.
+
+=== Aplicando correcciones de seguridad ===
+  [ok] Corregir: Control de cuentas (UAC) debilitado o apagado
+  [ok] Corregir: Proteccion en tiempo real apagada
+  [error] Corregir: Firmas de Defender de hace 5 dias -> Virus and spyware definitions update was completed with errors.
+  Volve a auditar para ver el nuevo puntaje.
+
+=== Resumen ===
+  Cambios aplicados: 2   Errores: 1   Avisos: 0
+  Espacio liberado: 0.00 GB
+  Para comparar RAM y arranque, reinicia y usa la opcion I (antes de reiniciar los numeros no sirven).
+  Reinicia la PC para aplicar todos los cambios. Para deshacerlos: opcion R del menu.

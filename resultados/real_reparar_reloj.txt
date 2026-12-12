@@ -1,0 +1,8 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Sincronizar la hora ===
+  [ok] Iniciar el servicio de hora
+  [ok] Sincronizar con el servidor de hora
+
+=== Resumen ===
+  Listo.
