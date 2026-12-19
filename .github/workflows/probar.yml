@@ -56,7 +56,7 @@ jobs:
             $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\Optimizar-Windows.ps1') + $parametros
             & powershell.exe @a *>&1 | Out-File -FilePath "resultados\$nombre.txt" -Encoding utf8
           }
-          Correr 'auditoria' @('-Auditar', '-AuditarJson', "$PWD\resultados\auditoria.json", '-SinPreguntas')
+          Correr 'salida_auditoria' @('-Auditar', '-AuditarJson', "$PWD\resultados\auditoria.json", '-SinPreguntas')
           Correr 'informe' @('-Informe', '-SinPreguntas')
           Correr 'dispositivos' @('-Reparar', 'dispositivos', '-SinPreguntas')
           Correr 'espacio' @('-Reparar', 'espacio', '-SinPreguntas')
