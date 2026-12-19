@@ -154,7 +154,7 @@ param(
 # En PowerShell 7+ faltan cmdlets (Checkpoint-Computer, DISM) y la eliminacion de apps falla.
 # Direccion del gist (sin hash: siempre la ultima version). Solo cambiala si cambias de gist:
 $UrlScript = 'https://gist.githubusercontent.com/N1mZ0r/fdf19ea042302113f937c1dee9f07c56/raw/Optimizar-Windows.ps1'
-$ScriptVersion = '2.3.1'
+$ScriptVersion = '2.3.2'
 if ($PSVersionTable.PSEdition -eq 'Core') {
     Write-Host "Detecte PowerShell 7. Reabriendo el script en Windows PowerShell 5.1..." -ForegroundColor Yellow
     $extra = @(); $extraCmd = @()
@@ -937,7 +937,7 @@ function Ejecutar-Chequeos {
     Chequear 'Red' 'Servidores DNS' {
         $ips = @()
         foreach ($ad in @(Get-NetAdapter | Where-Object { $_.Status -eq 'Up' })) {
-            foreach ($d in @(Get-DnsClientServerAddress -InterfaceIndex $ad.ifIndex)) { $ips += @($d.ServerAddresses) }
+            try { foreach ($d in @(Get-DnsClientServerAddress -InterfaceIndex $ad.ifIndex -ErrorAction Stop)) { $ips += @($d.ServerAddresses) } } catch {}
         }
         $ips = @($ips | Where-Object { $_ } | Select-Object -Unique)
         if ($ips.Count -eq 0) { Agregar-Hallazgo 'Red' 'Servidores DNS: sin datos' 'na'; return }
@@ -1112,7 +1112,7 @@ function Ejecutar-Chequeos {
     # ----- PowerShell y eventos -----
     Chequear 'PowerShell' 'PowerShell 2.0' {
         $f = Get-WindowsOptionalFeature -Online -FeatureName MicrosoftWindowsPowerShellV2Root
-        if ($f.State.ToString() -eq 'Enabled') {
+        if ($f -and $f.State.ToString() -eq 'Enabled') {
             Agregar-Hallazgo 'PowerShell' 'PowerShell 2.0 habilitado' 'revisar' @('Version vieja sin las protecciones modernas; los atacantes la usan para saltarse controles. Casi nadie la necesita.') 1 'ps2' 'Desactiva PowerShell 2.0 (se puede reactivar con la opcion R)'
         } else { Agregar-Hallazgo 'PowerShell' 'PowerShell 2.0 desactivado' 'ok' }
     }
@@ -1623,7 +1623,11 @@ function Informe-Dispositivos {
     try { $mal = @(Get-PnpDevice -PresentOnly -ErrorAction Stop | Where-Object { $_.Status -eq 'Error' -or $_.Status -eq 'Degraded' }) }
     catch { Write-Host "  [aviso] No se pudo leer la lista de dispositivos: $($_.Exception.Message)" -ForegroundColor Yellow; return }
     if ($mal.Count -eq 0) { Write-Host "  [ok] No hay dispositivos con errores." -ForegroundColor Green; return }
-    foreach ($d in $mal) { Write-Host ("  [aviso] {0} ({1}) - estado: {2}" -f $d.FriendlyName, $d.Class, $d.Status) -ForegroundColor Yellow }
+    foreach ($d in $mal) {
+        $nom = [string]$d.FriendlyName; if (-not $nom) { $nom = [string]$d.InstanceId }
+        $cls = [string]$d.Class; if (-not $cls) { $cls = 'sin clase' }
+        Write-Host ("  [aviso] {0} ({1}) - estado: {2}" -f $nom, $cls, $d.Status) -ForegroundColor Yellow
+    }
     Write-Host "  Abri el Administrador de dispositivos (devmgmt.msc) para ver el codigo de error de cada uno." -ForegroundColor DarkGray
 }
 
@@ -1658,13 +1662,22 @@ function Ejecutar-Reparacion([string]$id) {
             if (-not $Simular) { Write-Host "  Reinicia la PC para que los cambios de red terminen de aplicarse." -ForegroundColor Yellow }
         }
         'winupdate' {
-            Hacer "Detener los servicios de Windows Update" { foreach ($sv in 'wuauserv', 'bits', 'cryptsvc', 'msiserver') { Stop-Service -Name $sv -Force -ErrorAction SilentlyContinue } }
+            Hacer "Detener los servicios de Windows Update" { foreach ($sv in 'wuauserv', 'bits', 'cryptsvc', 'msiserver', 'usosvc') { Stop-Service -Name $sv -Force -ErrorAction SilentlyContinue }; Start-Sleep -Seconds 3 }
             Hacer "Renombrar SoftwareDistribution y catroot2 (quedan como .old)" {
+                $fallos = @()
                 foreach ($r in @("$env:windir\SoftwareDistribution", "$env:windir\System32\catroot2")) {
                     $viejo = $r + '.old'
                     if (Test-Path -LiteralPath $viejo) { Remove-Item -LiteralPath $viejo -Recurse -Force -ErrorAction SilentlyContinue }
-                    if (Test-Path -LiteralPath $r) { Rename-Item -LiteralPath $r -NewName (Split-Path $viejo -Leaf) -ErrorAction Stop }
+                    if (Test-Path -LiteralPath $r) {
+                        try { Rename-Item -LiteralPath $r -NewName (Split-Path $viejo -Leaf) -ErrorAction Stop }
+                        catch {
+                            # plan B: algun proceso mantiene la carpeta abierta; se vacia su contenido
+                            try { Get-ChildItem -LiteralPath $r -Force -ErrorAction Stop | Remove-Item -Recurse -Force -ErrorAction Stop }
+                            catch { $fallos += $r }
+                        }
+                    }
                 }
+                if ($fallos.Count -gt 0) { throw ("No se pudo renombrar ni vaciar: " + ($fallos -join ', ') + ". Reinicia la PC y repeti la reparacion.") }
             }
             Hacer "Iniciar los servicios" { foreach ($sv in 'cryptsvc', 'bits', 'msiserver', 'wuauserv') { Start-Service -Name $sv -ErrorAction SilentlyContinue } }
             if (-not $Simular) { Write-Host "  Abri Configuracion > Windows Update y busca actualizaciones de nuevo." -ForegroundColor DarkGray }
@@ -2111,6 +2124,13 @@ function Gui-Tintar($c) {
         if ($c.Tag -and $c.Tag.PSObject.Properties['Riesgo'] -and ([string]$c.Tag.Riesgo) -like 'Con*') { $c.ForeColor = $t.revisar }
     } elseif ($tipo -eq 'ListView') {
         $c.BackColor = $t.superficie; $c.ForeColor = $t.texto; $c.BorderStyle = 'FixedSingle'
+        if (-not $c.OwnerDraw) {
+            # el encabezado de las listas no sigue el tema oscuro: se dibuja a mano (las filas usan el dibujo normal)
+            $c.OwnerDraw = $true
+            $c.Add_DrawColumnHeader({ param($s, $e) Gui-DibujarEncabezado $s $e })
+            $c.Add_DrawItem({ param($s, $e) $e.DrawDefault = $true })
+            $c.Add_DrawSubItem({ param($s, $e) $e.DrawDefault = $true })
+        }
         Gui-TemaNativoControl $c
     } elseif ($tipo -eq 'TextBox') {
         $c.BackColor = $t.superficie; $c.ForeColor = $t.texto; $c.BorderStyle = 'FixedSingle'
@@ -2126,6 +2146,20 @@ function Gui-Tintar($c) {
         $c.Invalidate()
     }
     foreach ($h in @($c.Controls)) { Gui-Tintar $h }
+}
+
+function Gui-DibujarEncabezado($lista, $e) {
+    $t = $GUI.tema
+    $pincel = New-Object System.Drawing.SolidBrush($t.superficie2)
+    $e.Graphics.FillRectangle($pincel, $e.Bounds)
+    $pincel.Dispose()
+    $lapiz = New-Object System.Drawing.Pen($t.borde)
+    $e.Graphics.DrawLine($lapiz, $e.Bounds.Left, ($e.Bounds.Bottom - 1), $e.Bounds.Right, ($e.Bounds.Bottom - 1))
+    $e.Graphics.DrawLine($lapiz, ($e.Bounds.Right - 1), $e.Bounds.Top, ($e.Bounds.Right - 1), $e.Bounds.Bottom)
+    $lapiz.Dispose()
+    $area = New-Object System.Drawing.Rectangle(($e.Bounds.Left + 6), $e.Bounds.Top, [math]::Max(1, ($e.Bounds.Width - 10)), $e.Bounds.Height)
+    $fl = [System.Windows.Forms.TextFormatFlags]::VerticalCenter -bor [System.Windows.Forms.TextFormatFlags]::Left -bor [System.Windows.Forms.TextFormatFlags]::EndEllipsis
+    [System.Windows.Forms.TextRenderer]::DrawText($e.Graphics, [string]$e.Header.Text, $lista.Font, $area, $t.texto, $fl)
 }
 
 function Gui-EstiloNav {
@@ -2810,8 +2844,9 @@ function Mostrar-Gui {
     $form.AutoScaleDimensions = New-Object System.Drawing.SizeF(96, 96)
     $form.AutoScaleMode = 'Dpi'
     $form.Font = $GUI.fuente
-    $form.Size = New-Object System.Drawing.Size(1040, 800)
-    $form.MinimumSize = New-Object System.Drawing.Size(900, 680)
+    $wa = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+    $form.Size = New-Object System.Drawing.Size([math]::Min(1040, $wa.Width), [math]::Min(800, ($wa.Height - 10)))
+    $form.MinimumSize = New-Object System.Drawing.Size([math]::Min(900, $wa.Width), [math]::Min(640, ($wa.Height - 30)))
     $form.StartPosition = 'CenterScreen'
     $GUI.form = $form
 
@@ -3534,11 +3569,11 @@ function Mostrar-Gui {
     $bAct.Add_Click({ Gui-Informe })
     if ($bBat) { $bBat.Add_Click({ Gui-InformeBateria }) }
 
-    foreach ($k in $GUI.paginas.Keys) { $p = $GUI.paginas[$k]; $p.Dock = 'Fill'; $mh = 440; if ($k -eq 'aplicaciones') { $mh = 560 }; if ($k -eq 'respaldo') { $mh = 460 }; $p.MinimumSize = New-Object System.Drawing.Size(0, $mh); $pag.Controls.Add($p) }
+    foreach ($k in $GUI.paginas.Keys) { $p = $GUI.paginas[$k]; $p.Dock = 'Fill'; $mh = 400; if ($k -eq 'aplicaciones') { $mh = 440 }; if ($k -eq 'respaldo') { $mh = 420 }; $p.MinimumSize = New-Object System.Drawing.Size(0, $mh); $pag.Controls.Add($p) }
 
     $form.Add_Shown({
         try { $g0 = $GUI.form.CreateGraphics(); $GUI.escala = [math]::Max(1.0, $g0.DpiX / 96.0); $g0.Dispose() } catch {}
-        try { $GUI.split.Panel1MinSize = 300; $GUI.split.Panel2MinSize = 90; $GUI.split.SplitterDistance = [math]::Max(300, $GUI.split.Height - 200) } catch {}
+        try { $GUI.split.Panel1MinSize = 300; $GUI.split.Panel2MinSize = 90; $GUI.split.SplitterDistance = [math]::Max(300, $GUI.split.Height - 160) } catch {}
         Gui-AjustarColumnas $GUI.lvSeg @(110, 0, 270); Gui-AjustarColumnas $GUI.lvIni @(240, 150, 0); Gui-AjustarColumnas $GUI.lvRam @(0, 110, 160)
         try { Gui-AplicarTodo } catch { Gui-Log ('[aviso] Tema: ' + $_.Exception.Message) 'Yellow' }
         try { Gui-ActualizarWinget } catch {}
@@ -3762,7 +3797,11 @@ if ($hacerApps -or $QuitarXbox) {
     foreach ($pp in $provisionadas) {
         foreach ($pat in $apps) {
             if ($pp.DisplayName -like $pat) {
-                Hacer "Imagen base: $($pp.DisplayName)" { Remove-AppxProvisionedPackage -Online -PackageName $pp.PackageName | Out-Null }
+                if ($Simular) { Write-Host "  [simulado] Imagen base: $($pp.DisplayName)" -ForegroundColor DarkGray }
+                else {
+                    try { Remove-AppxProvisionedPackage -Online -PackageName $pp.PackageName -ErrorAction Stop | Out-Null; $Cuenta.ok++; Write-Host "  [ok] Imagen base: $($pp.DisplayName)" -ForegroundColor Green }
+                    catch { $Cuenta.aviso++; Write-Host "  [aviso] Imagen base: $($pp.DisplayName) no se pudo quitar de la imagen de Windows (no afecta): $($_.Exception.Message)" -ForegroundColor Yellow }
+                }
                 break
             }
         }
