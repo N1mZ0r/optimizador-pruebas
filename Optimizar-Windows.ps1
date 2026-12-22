@@ -154,7 +154,7 @@ param(
 # En PowerShell 7+ faltan cmdlets (Checkpoint-Computer, DISM) y la eliminacion de apps falla.
 # Direccion del gist (sin hash: siempre la ultima version). Solo cambiala si cambias de gist:
 $UrlScript = 'https://gist.githubusercontent.com/N1mZ0r/fdf19ea042302113f937c1dee9f07c56/raw/Optimizar-Windows.ps1'
-$ScriptVersion = '2.3.2'
+$ScriptVersion = '2.3.3'
 if ($PSVersionTable.PSEdition -eq 'Core') {
     Write-Host "Detecte PowerShell 7. Reabriendo el script en Windows PowerShell 5.1..." -ForegroundColor Yellow
     $extra = @(); $extraCmd = @()
@@ -2174,6 +2174,8 @@ function Gui-EstiloNav {
 function Gui-IrA([string]$clave) {
     foreach ($k in $GUI.paginas.Keys) { $GUI.paginas[$k].Visible = ($k -eq $clave) }
     $GUI.actual = $clave
+    # si la ventana es baja, la pagina se desplaza en vez de recortar botones
+    try { $GUI.pag.AutoScrollMinSize = New-Object System.Drawing.Size(0, [int]([int]$GUI.alturaMin[$clave] * [double]$GUI.escala)) } catch {}
     Gui-EstiloNav
 }
 
@@ -2915,6 +2917,8 @@ function Mostrar-Gui {
 
     $pag = New-Object System.Windows.Forms.Panel
     $pag.Dock = 'Fill'; $pag.AutoScroll = $true
+    $GUI.pag = $pag
+    $GUI.alturaMin = @{ optimizar = 400; seguridad = 470; aplicaciones = 450; dns = 560; reparar = 400; respaldo = 440; inicio = 400; informe = 470 }
     $der.Controls.Add($pag, 0, 0)
 
     $rtb = New-Object System.Windows.Forms.RichTextBox
@@ -3569,7 +3573,7 @@ function Mostrar-Gui {
     $bAct.Add_Click({ Gui-Informe })
     if ($bBat) { $bBat.Add_Click({ Gui-InformeBateria }) }
 
-    foreach ($k in $GUI.paginas.Keys) { $p = $GUI.paginas[$k]; $p.Dock = 'Fill'; $mh = 400; if ($k -eq 'aplicaciones') { $mh = 440 }; if ($k -eq 'respaldo') { $mh = 420 }; $p.MinimumSize = New-Object System.Drawing.Size(0, $mh); $pag.Controls.Add($p) }
+    foreach ($k in $GUI.paginas.Keys) { $p = $GUI.paginas[$k]; $p.Dock = 'Fill'; $pag.Controls.Add($p) }
 
     $form.Add_Shown({
         try { $g0 = $GUI.form.CreateGraphics(); $GUI.escala = [math]::Max(1.0, $g0.DpiX / 96.0); $g0.Dispose() } catch {}
