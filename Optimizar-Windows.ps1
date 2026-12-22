@@ -154,7 +154,7 @@ param(
 # En PowerShell 7+ faltan cmdlets (Checkpoint-Computer, DISM) y la eliminacion de apps falla.
 # Direccion del gist (sin hash: siempre la ultima version). Solo cambiala si cambias de gist:
 $UrlScript = 'https://gist.githubusercontent.com/N1mZ0r/fdf19ea042302113f937c1dee9f07c56/raw/Optimizar-Windows.ps1'
-$ScriptVersion = '2.3.3'
+$ScriptVersion = '2.3.4'
 if ($PSVersionTable.PSEdition -eq 'Core') {
     Write-Host "Detecte PowerShell 7. Reabriendo el script en Windows PowerShell 5.1..." -ForegroundColor Yellow
     $extra = @(); $extraCmd = @()
@@ -3311,7 +3311,7 @@ function Mostrar-Gui {
     $bDA = Gui-Boton 'Actualizar' ''; $bDA.MinimumSize = New-Object System.Drawing.Size(0, 30); $bDA.Margin = New-Object System.Windows.Forms.Padding(12, 0, 0, 0)
     $cardDA.Controls.Add($lblDA, 0, 0); $cardDA.Controls.Add($bDA, 1, 0)
     $GUI.lblDnsActual = $lblDA
-    $pDns.Controls.Add($cardDA, 0, 2)
+    $pDns.Controls.Add($cardDA, 0, 3)
     $tblDP = New-Object System.Windows.Forms.TableLayoutPanel
     $tblDP.Dock = 'Fill'; $tblDP.AutoSize = $true; $tblDP.ColumnCount = 1
     [void]$tblDP.ColumnStyles.Add([System.Windows.Forms.ColumnStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))
@@ -3333,13 +3333,13 @@ function Mostrar-Gui {
         $GUI.dnsRadios[$pv.Id] = $rb
     }
     $GUI.dnsRadios[@($ProveedoresDns)[0].Id].Checked = $true
-    $pDns.Controls.Add($tblDP, 0, 3)
+    $pDns.Controls.Add($tblDP, 0, 4)
     $chkDoh = New-Object System.Windows.Forms.CheckBox
     $chkDoh.AutoSize = $true; $chkDoh.Margin = New-Object System.Windows.Forms.Padding(2, 4, 0, 8)
     if (Soporta-Doh) { $chkDoh.Checked = $true; $chkDoh.Text = (U 'Usar DNS cifrado (DoH) para que tu proveedor de internet no vea las consultas') }
     else { $chkDoh.Checked = $false; $chkDoh.Enabled = $false; $chkDoh.Text = (U 'DNS cifrado (DoH): no disponible en este Windows (solo Windows 11); se usa DNS normal') }
     $GUI.chkDoh = $chkDoh
-    $pDns.Controls.Add($chkDoh, 0, 4)
+    $pDns.Controls.Add($chkDoh, 0, 5)
     $fDns = New-Object System.Windows.Forms.FlowLayoutPanel; $fDns.AutoSize = $true; $fDns.Dock = 'Fill'; $fDns.WrapContents = $false
     $bDP = Gui-Boton (U 'Probar bloqueo') ''
     $bDAp = Gui-Boton 'Aplicar' 'primario'
@@ -3348,7 +3348,7 @@ function Mostrar-Gui {
     $tt.SetToolTip($bDAp, (U 'Cambia el DNS de tus conexiones activas (guarda el anterior para poder volver).'))
     $tt.SetToolTip($bDAu, (U 'Deja el DNS de tus conexiones en autom\u00e1tico (el que da tu router o proveedor).'))
     $fDns.Controls.Add($bDAp); $fDns.Controls.Add($bDP); $fDns.Controls.Add($bDAu)
-    $pDns.Controls.Add($fDns, 0, 5)
+    $pDns.Controls.Add($fDns, 0, 2)
     $GUI.paginas['dns'] = $pDns
 
     $bDA.Add_Click({ Gui-ActualizarDns })
@@ -3538,16 +3538,13 @@ function Mostrar-Gui {
     $pInf = New-Object System.Windows.Forms.TableLayoutPanel
     $pInf.Dock = 'Fill'; $pInf.ColumnCount = 1; $pInf.RowCount = 5; $pInf.Padding = New-Object System.Windows.Forms.Padding(18, 8, 18, 8)
     [void]$pInf.ColumnStyles.Add([System.Windows.Forms.ColumnStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))
-    [void]$pInf.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::AutoSize))
-    [void]$pInf.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::AutoSize))
-    [void]$pInf.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::AutoSize))
+    for ($ri = 0; $ri -lt 4; $ri++) { [void]$pInf.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::AutoSize)) }
     [void]$pInf.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::Percent, 100))
-    [void]$pInf.RowStyles.Add([System.Windows.Forms.RowStyle]::new([System.Windows.Forms.SizeType]::AutoSize))
     $tInf = Gui-Etiqueta 'Informe' ''; $tInf.Font = $fuenteTitulo
     $pInf.Controls.Add($tInf, 0, 0)
     $lblRef = Gui-Etiqueta (U 'Presion\u00e1 Actualizar informe para medir la RAM, los procesos y el arranque, y compararlos con tu primera optimizaci\u00f3n.') 'tenue' 760
     $lblRef.Margin = New-Object System.Windows.Forms.Padding(0, 0, 0, 8)
-    $pInf.Controls.Add($lblRef, 0, 1)
+    $pInf.Controls.Add($lblRef, 0, 2)
     $GUI.lblRef = $lblRef
     $fSt = New-Object System.Windows.Forms.FlowLayoutPanel; $fSt.AutoSize = $true; $fSt.Dock = 'Fill'
     $GUI.stRam = Gui-Stat 'RAM en uso' 'acento'
@@ -3555,20 +3552,20 @@ function Mostrar-Gui {
     $GUI.stArr = Gui-Stat (U '\u00daltimo arranque') 'acento'
     $GUI.stLibre = Gui-Stat 'Espacio libre' 'acento'
     foreach ($st in @($GUI.stRam, $GUI.stProc, $GUI.stArr, $GUI.stLibre)) { $fSt.Controls.Add($st.Panel) }
-    $pInf.Controls.Add($fSt, 0, 2)
+    $pInf.Controls.Add($fSt, 0, 3)
     $lvR = New-Object System.Windows.Forms.ListView
     $lvR.View = 'Details'; $lvR.FullRowSelect = $true; $lvR.GridLines = $false; $lvR.Dock = 'Fill'
     $lvR.MinimumSize = New-Object System.Drawing.Size(0, 150)
     $lvR.Add_Resize({ param($s, $e) Gui-AjustarColumnas $s @(0, 110, 160) })
     [void]$lvR.Columns.Add('Proceso (agrupado)', 320); [void]$lvR.Columns.Add('Instancias', 110); [void]$lvR.Columns.Add('RAM aprox. (MB)', 150)
-    $pInf.Controls.Add($lvR, 0, 3)
+    $pInf.Controls.Add($lvR, 0, 4)
     $GUI.lvRam = $lvR
     $fr = New-Object System.Windows.Forms.FlowLayoutPanel; $fr.AutoSize = $true; $fr.Dock = 'Fill'
     $bAct = Gui-Boton 'Actualizar informe' 'primario'
     $fr.Controls.Add($bAct)
     $bBat = $null
     if ($equipo.Portatil) { $bBat = Gui-Boton (U 'Informe de bater\u00eda') ''; $fr.Controls.Add($bBat) }
-    $pInf.Controls.Add($fr, 0, 4)
+    $pInf.Controls.Add($fr, 0, 1)
     $GUI.paginas['informe'] = $pInf
     $bAct.Add_Click({ Gui-Informe })
     if ($bBat) { $bBat.Add_Click({ Gui-InformeBateria }) }
