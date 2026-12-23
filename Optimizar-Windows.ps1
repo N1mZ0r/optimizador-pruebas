@@ -154,7 +154,7 @@ param(
 # En PowerShell 7+ faltan cmdlets (Checkpoint-Computer, DISM) y la eliminacion de apps falla.
 # Direccion del gist (sin hash: siempre la ultima version). Solo cambiala si cambias de gist:
 $UrlScript = 'https://gist.githubusercontent.com/N1mZ0r/fdf19ea042302113f937c1dee9f07c56/raw/Optimizar-Windows.ps1'
-$ScriptVersion = '2.3.4'
+$ScriptVersion = '2.3.6'
 if ($PSVersionTable.PSEdition -eq 'Core') {
     Write-Host "Detecte PowerShell 7. Reabriendo el script en Windows PowerShell 5.1..." -ForegroundColor Yellow
     $extra = @(); $extraCmd = @()
@@ -167,8 +167,23 @@ if ($PSVersionTable.PSEdition -eq 'Core') {
     if ($PSCommandPath) {
         & $ps51 -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath @extra
     } else {
-        $cmd = "& ([scriptblock]::Create((irm '$UrlScript'))) " + ($extraCmd -join ' ')
-        & $ps51 -NoProfile -ExecutionPolicy Bypass -Command $cmd
+        # Se guarda una copia local y se ejecuta con -File: la linea "irm + scriptblock" la marcan los antivirus como sospechosa
+        $copia = $null
+        try {
+            $dirc = Join-Path $env:ProgramData 'OptimizadorWindows'
+            New-Item -ItemType Directory -Path $dirc -Force | Out-Null
+            $copia = Join-Path $dirc ('Optimizar-Windows_copia_{0}.ps1' -f ([guid]::NewGuid().ToString('N').Substring(0, 8)))
+            $textoCopia = [string](Invoke-RestMethod -Uri $UrlScript -ErrorAction Stop)
+            if ($textoCopia -notmatch 'ScriptVersion') { throw 'descarga invalida' }
+            [System.IO.File]::WriteAllText($copia, $textoCopia, (New-Object System.Text.UTF8Encoding($true)))
+        } catch { $copia = $null }
+        if ($copia) {
+            & $ps51 -NoProfile -ExecutionPolicy Bypass -File $copia @extra
+            Remove-Item -LiteralPath $copia -Force -ErrorAction SilentlyContinue
+        } else {
+            $cmd = "& ([scriptblock]::Create((irm '$UrlScript'))) " + ($extraCmd -join ' ')
+            & $ps51 -NoProfile -ExecutionPolicy Bypass -Command $cmd
+        }
     }
     return
 }
@@ -1938,16 +1953,35 @@ function Gui-LeerSalida([bool]$final = $false) {
     foreach ($l in $completas) { Gui-Log ([string]$l) }
 }
 
+# Si el script corre en memoria (irm | iex), guarda una copia local para lanzar las tareas con -File.
+# Asi no se usa la linea "descargar y ejecutar" (irm + scriptblock), que Defender marca como Trojan:Win32/Commando.C!ml.
+# La copia queda en ProgramData (solo la puede modificar un administrador) y se borra al cerrar la ventana.
+function Obtener-ScriptLocal {
+    if ($PSCommandPath) { return $PSCommandPath }
+    if ($GUI.scriptLocal -and (Test-Path -LiteralPath $GUI.scriptLocal)) { return $GUI.scriptLocal }
+    try {
+        New-Item -ItemType Directory -Path $DirEstado -Force | Out-Null
+        $ruta = Join-Path $DirEstado ('Optimizar-Windows_copia_{0}.ps1' -f $SesionId)
+        $texto = [string](Invoke-RestMethod -Uri $UrlScript -ErrorAction Stop)
+        if ($texto -notmatch 'ScriptVersion') { return $null }
+        [System.IO.File]::WriteAllText($ruta, $texto, (New-Object System.Text.UTF8Encoding($true)))
+        $GUI.scriptLocal = $ruta
+        [void]$GUI.temporales.Add($ruta)
+        return $ruta
+    } catch { return $null }
+}
+
 # Arma la linea de comandos del proceso hijo (mismo script, con parametros y sin preguntas)
 function Construir-ArgumentosHijo([string[]]$flags) {
+    $archivo = Obtener-ScriptLocal
     $partes = @()
     foreach ($f in $flags) {
         if ($f.StartsWith('-')) { $partes += $f }
-        elseif ($PSCommandPath) { $partes += ('"' + $f + '"') }
+        elseif ($archivo) { $partes += ('"' + $f + '"') }
         else { $partes += ("'" + $f + "'") }
     }
     $resto = ($partes -join ' ')
-    if ($PSCommandPath) { return "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" $resto" }
+    if ($archivo) { return "-NoProfile -ExecutionPolicy Bypass -File `"$archivo`" $resto" }
     return "-NoProfile -ExecutionPolicy Bypass -Command `"& ([scriptblock]::Create((irm '$UrlScript'))) $resto`""
 }
 
@@ -2827,6 +2861,7 @@ function Mostrar-Gui {
     if ($GUI.nativo -and [Environment]::OSVersion.Version.Build -ge 18362) { try { [void][TemaNativo]::SetPreferredAppMode(1); [TemaNativo]::FlushMenuThemes() } catch {} }
     [System.Windows.Forms.Application]::EnableVisualStyles()
     $GUI.versionTicks = 0; $GUI.jobVersion = $null; $GUI.idsRestaurar = @(); $GUI.checksResp = @{}
+    $GUI.scriptLocal = $null
     $GUI.perfilesOpt = @{}; $GUI.checks = @{}; $GUI.apps = @{}; $GUI.proc = $null; $GUI.ocupado = $false; $GUI.jsonAud = $null; $GUI.cargando = $false
     $GUI.informes = New-Object System.Collections.ArrayList; $GUI.temporales = New-Object System.Collections.ArrayList; $GUI.actividad = $false
     $GUI.oscuro = (Gui-TemaOscuro)
@@ -3956,7 +3991,8 @@ if ($hacerLimpieza) {
     Hacer "Cache de Optimizacion de distribucion" { Delete-DeliveryOptimizationCache -Force }
     Hacer "Papelera de reciclaje"                  { Clear-RecycleBin -Force }
     Hacer "Cache DNS"                              { Clear-DnsClientCache }
-    Hacer "Limpieza de componentes de Windows (tarda unos minutos)" {
+    if (-not $Simular) { Write-Host "  Limpieza de componentes de Windows: puede tardar de 5 a 30 minutos y no muestra avance. No cierres la ventana ni apagues la PC." -ForegroundColor Yellow }
+    Hacer "Limpieza de componentes de Windows (DISM)" {
         & Dism.exe /Online /Cleanup-Image /StartComponentCleanup | Out-Null
     }
 }
