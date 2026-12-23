@@ -1,0 +1,2 @@
+﻿Listo. Elegí opciones y presioná Simular para ver qué haría (no cambia nada) o Ejecutar para aplicarlas.
+

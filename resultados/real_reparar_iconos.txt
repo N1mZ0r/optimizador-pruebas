@@ -1,0 +1,9 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Reconstruir la caché de íconos y miniaturas ===
+  [ok] Cerrar el Explorador
+  [ok] Borrar las caches de iconos y miniaturas
+  [ok] Volver a abrir el Explorador
+
+=== Resumen ===
+  Listo.

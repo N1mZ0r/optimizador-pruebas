@@ -1,0 +1,141 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+Midiendo el estado actual...
+
+=== Punto de restauracion ===
+  [simulado] Crear y verificar punto de restauracion
+
+=== Apps preinstaladas innecesarias ===
+  Buscando apps instaladas (puede tardar un poco)...
+  [simulado] App: Microsoft.WindowsFeedbackHub
+  [simulado] Imagen base: Microsoft.WindowsFeedbackHub
+
+=== Servicios innecesarios ===
+  Tipo de disco del sistema: SSD
+  [simulado] Servicio DiagTrack -> Disabled
+  [simulado] Servicio dmwappushservice -> Disabled
+  [simulado] Servicio RemoteRegistry -> Disabled
+  [simulado] Servicio MapsBroker -> Manual
+  [simulado] Servicio lfsvc -> Manual
+  [simulado] Servicio WMPNetworkSvc -> Manual
+  [simulado] Servicio WerSvc -> Manual
+  [simulado] Servicio wisvc -> Manual
+  [simulado] Servicio XblAuthManager -> Manual
+  [simulado] Servicio WalletService -> Manual
+  [simulado] Servicio SEMgrSvc -> Manual
+  [simulado] Servicio SysMain -> Disabled
+
+=== Tareas programadas de telemetria ===
+
+=== Telemetria, publicidad y efectos visuales (Windows 11) ===
+  [simulado] AllowTelemetry = 0
+  [simulado] DisableWindowsConsumerFeatures = 1
+  [simulado] DODownloadMode = 0
+  [simulado] Enabled = 0
+  [simulado] GlobalUserDisabled = 1
+  [simulado] EnableTransparency = 0
+  [simulado] TaskbarAnimations = 0
+  [simulado] GameDVR_Enabled = 0
+  [simulado] AllowGameDVR = 0
+  [simulado] SilentInstalledAppsEnabled = 0
+  [simulado] ContentDeliveryAllowed = 0
+  [simulado] OemPreInstalledAppsEnabled = 0
+  [simulado] PreInstalledAppsEnabled = 0
+  [simulado] SoftLandingEnabled = 0
+  [simulado] SystemPaneSuggestionsEnabled = 0
+  [simulado] SubscribedContent-338387Enabled = 0
+  [simulado] SubscribedContent-338388Enabled = 0
+  [simulado] SubscribedContent-338389Enabled = 0
+  [simulado] SubscribedContent-338393Enabled = 0
+  [simulado] SubscribedContent-353694Enabled = 0
+  [simulado] SubscribedContent-353696Enabled = 0
+  [simulado] AllowNewsAndInterests = 0
+  [simulado] ChatIcon = 3
+  [simulado] TurnOffWindowsCopilot = 1
+  [simulado] Animacion de ventanas desactivada
+
+=== Programas que arrancan con Windows (usa la opcion 9 para desactivar los que no necesites) ===
+  - AzureArcSetup  (Equipo)
+  - SecurityHealth  (Equipo)
+  - Service Fabric Local Cluster Manager.lnk  (Carpeta Inicio (equipo))
+
+=== Limpieza de archivos ===
+  [simulado] Limpiar C:\Users\RUNNER~1\AppData\Local\Temp
+  [simulado] Limpiar C:\Windows\Temp
+  [simulado] Limpiar C:\ProgramData\Microsoft\Windows\WER\ReportQueue
+  [simulado] Cache de Windows Update
+  [simulado] Cache de Optimizacion de distribucion
+  [simulado] Papelera de reciclaje
+  [simulado] Cache DNS
+  [simulado] Limpieza de componentes de Windows (DISM)
+
+=== Hibernacion ===
+  [simulado] Hibernacion desactivada
+
+=== Indexacion de busqueda ===
+  [simulado] Servicio WSearch -> Disabled
+
+=== Plan de energia: Maximo rendimiento ===
+  [simulado] Activar plan Maximo rendimiento (si no existe, Alto rendimiento)
+
+=== Windows Defender: menos CPU (la proteccion en tiempo real sigue activa) ===
+  [simulado] Analisis limitados al 20% de CPU (valor por defecto: 50%)
+  [simulado] Analisis con prioridad baja de CPU
+  [simulado] Analisis programados solo cuando la PC esta inactiva
+
+=== Politica de actualizaciones (Security Recommended): las actualizaciones SIGUEN activas ===
+  [simulado] PreventDeviceMetadataFromNetwork = 1
+  [simulado] DontPromptForWindowsUpdate = 1
+  [simulado] DontSearchWindowsUpdate = 1
+  [simulado] DriverUpdateWizardWuSearchEnabled = 0
+  [simulado] ExcludeWUDriversInQualityUpdate = 1
+  [simulado] NoAutoRebootWithLoggedOnUsers = 1
+  [simulado] AUPowerManagement = 0
+  [simulado] BranchReadinessLevel = 20
+  [simulado] DeferFeatureUpdatesPeriodInDays = 365
+  [simulado] DeferQualityUpdatesPeriodInDays = 4
+
+=== Disco: salud y optimizacion ===
+  Virtual_Disk NVME Premium | SSD | salud: Healthy
+     Desgaste: 0%
+     Temperatura: 50 C
+  Microsoft NVMe Direct Disk v2 | SSD | salud: Healthy
+     Desgaste: 0%
+     Temperatura: 72 C
+  Espacio libre en C: 17% (24.9 GB)
+  [simulado] TRIM del SSD
+
+=== Limpieza profunda ===
+  [simulado] Cache de Edge (no se tocan contrasenas ni sesiones)
+  [simulado] Cache de miniaturas
+  [simulado] Limpiar C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+
+=== Seguridad extra (sin costo de rendimiento) ===
+  [simulado] Defender: bloquear aplicaciones potencialmente no deseadas
+  [simulado] SMBv1 desactivado (puede afectar a equipos/NAS muy viejos)
+  [simulado] Autorun/Autoplay desactivado en todas las unidades
+  [simulado] Asistencia remota desactivada
+
+=== Ahorro extra de RAM (seguro y reversible con la opcion R) ===
+  [simulado] StartupBoostEnabled = 0
+  [simulado] BackgroundModeEnabled = 0
+  [simulado] DisableSearchBoxSuggestions = 1
+  [simulado] BingSearchEnabled = 0
+  [simulado] BackgroundModeEnabled = 0
+  Nota: Edge/Chrome pueden mostrar 'administrado por tu organizacion'; es normal con estas politicas.
+  Para ver donde se va tu RAM: opcion I (informe) y opcion 9 (programas de inicio).
+
+=== OneDrive ===
+  [simulado] OneDrive: desactivar la sincronizacion (politica)
+  [simulado] OneDrive: cerrar el proceso
+
+=== Verificacion de seguridad (todo debe seguir activo) ===
+  Defender: antivirus=True  tiempo real=False
+  Firewall Domain: True
+  Firewall Private: True
+  Firewall Public: True
+  Windows Update: Manual
+
+=== Resumen ===
+  Cambios aplicados: 0   Errores: 0   Avisos: 0
+  Espacio liberado: 0.00 GB
+  (Modo simulacion: no se cambio nada)

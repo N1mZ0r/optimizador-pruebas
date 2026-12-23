@@ -1,0 +1,10 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== DNS privado: AdGuard DNS ===
+  [simulado] DNS de 'Ethernet 4' -> AdGuard DNS
+  [simulado] DNS de 'Ethernet 3' -> AdGuard DNS
+  [simulado] Vaciar la cache DNS
+  Listo. Usa la prueba de bloqueo o abri una pagina con muchos anuncios para comprobarlo.
+
+=== Resumen ===
+  Listo.

@@ -1,0 +1,57 @@
+﻿
+FullName                                                                                                               
+--------                                                                                                               
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014                                                                       
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos                                                            
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\favoritos                                                             
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\wifi                                                                  
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\programas_instalados.txt                                              
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\winget_aplicaciones.json                                              
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\prueba                                                     
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18                                           
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\prueba\a.txt                                               
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets                             
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates                                 
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\JavaScript                  
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Python                      
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\SQL_SSDT                    
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\TypeScript                  
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual Basic                
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual C#                   
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual C++                  
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual Web Developer        
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\XAML                        
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\XML                         
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\JavaScript\My Code Snippets 
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Python\My Code Snippets     
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\SQL_SSDT\My Code Snippets   
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\TypeScript\My Code Snippets 
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual Basic\My Code Snip...
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual C#\My Code Snippets  
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual C++\My Code Snippets 
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual Web Developer\My C...
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\Visual Web Developer\My H...
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\XAML\My XAML Snippets       
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Code Snippets\XML\My Xml Snippets         
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates                   
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates                
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\C#                
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\Extensibility     
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\JavaScript        
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\Service Fabric    
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\TypeScript        
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\Visual Basic      
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\Visual C++        
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\Visual C++ Project
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ItemTemplates\Visual Web Deve...
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\C#             
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\Extensibility  
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\JavaScript     
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\Service Fabric 
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\TypeScript     
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\Visual Basic   
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\Visual C++     
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\Visual C++ P...
+D:\respaldo\Respaldo_runnervm8z2it_20261223_0014\documentos\Visual Studio 18\Templates\ProjectTemplates\Visual Web D...
+
+

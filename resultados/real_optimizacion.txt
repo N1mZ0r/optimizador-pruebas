@@ -1,0 +1,132 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+Midiendo el estado actual...
+
+=== Punto de restauracion ===
+  [aviso] Se omite el punto de restauracion (modo de prueba).
+
+=== Apps preinstaladas innecesarias ===
+  Buscando apps instaladas (puede tardar un poco)...
+  [aviso] Imagen base: Microsoft.WindowsFeedbackHub no se pudo quitar de la imagen de Windows (no afecta): The system cannot find the path specified.
+
+  [ok] App: Microsoft.WindowsFeedbackHub
+
+=== Servicios innecesarios ===
+  Tipo de disco del sistema: SSD
+  [ok] Servicio DiagTrack -> Disabled
+  [ok] Servicio dmwappushservice -> Disabled
+  [ok] Servicio RemoteRegistry -> Disabled
+  [ok] Servicio MapsBroker -> Manual
+  [ok] Servicio lfsvc -> Manual
+  [ok] Servicio WMPNetworkSvc -> Manual
+  [ok] Servicio WerSvc -> Manual
+  [ok] Servicio wisvc -> Manual
+  [ok] Servicio XblAuthManager -> Manual
+  [ok] Servicio WalletService -> Manual
+  [ok] Servicio SEMgrSvc -> Manual
+  [ok] Servicio SysMain -> Disabled
+
+=== Tareas programadas de telemetria ===
+
+=== Telemetria, publicidad y efectos visuales (Windows 11) ===
+  [ok] AllowTelemetry = 0
+  [ok] DisableWindowsConsumerFeatures = 1
+  [ok] DODownloadMode = 0
+  [ok] Enabled = 0
+  [ok] GlobalUserDisabled = 1
+  [ok] EnableTransparency = 0
+  [ok] TaskbarAnimations = 0
+  [ok] GameDVR_Enabled = 0
+  [ok] AllowGameDVR = 0
+  [ok] SilentInstalledAppsEnabled = 0
+  [ok] ContentDeliveryAllowed = 0
+  [ok] OemPreInstalledAppsEnabled = 0
+  [ok] PreInstalledAppsEnabled = 0
+  [ok] SoftLandingEnabled = 0
+  [ok] SystemPaneSuggestionsEnabled = 0
+  [ok] SubscribedContent-338387Enabled = 0
+  [ok] SubscribedContent-338388Enabled = 0
+  [ok] SubscribedContent-338389Enabled = 0
+  [ok] SubscribedContent-338393Enabled = 0
+  [ok] SubscribedContent-353694Enabled = 0
+  [ok] SubscribedContent-353696Enabled = 0
+  [ok] AllowNewsAndInterests = 0
+  [ok] ChatIcon = 3
+  [ok] TurnOffWindowsCopilot = 1
+  [ok] Animacion de ventanas desactivada
+
+=== Programas que arrancan con Windows (usa la opcion 9 para desactivar los que no necesites) ===
+  - AzureArcSetup  (Equipo)
+  - SecurityHealth  (Equipo)
+  - Service Fabric Local Cluster Manager.lnk  (Carpeta Inicio (equipo))
+
+=== Limpieza de archivos ===
+  [ok] Limpiar C:\Users\RUNNER~1\AppData\Local\Temp
+  [ok] Limpiar C:\Windows\Temp
+  [ok] Limpiar C:\ProgramData\Microsoft\Windows\WER\ReportQueue
+  [ok] Cache de Windows Update
+Deleting...
+Successfully deleted Delivery Optimization cache
+  [ok] Cache de Optimizacion de distribucion
+  [ok] Papelera de reciclaje
+  [ok] Cache DNS
+  Limpieza de componentes de Windows: puede tardar de 5 a 30 minutos y no muestra avance. No cierres la ventana ni apagues la PC.
+  [ok] Limpieza de componentes de Windows (DISM)
+
+=== Hibernacion ===
+  [ok] Hibernacion desactivada
+
+=== Indexacion de busqueda ===
+  [ok] Servicio WSearch -> Disabled
+
+=== Plan de energia: Maximo rendimiento ===
+  [ok] Activar plan Maximo rendimiento (si no existe, Alto rendimiento)
+
+=== Windows Defender: menos CPU (la proteccion en tiempo real sigue activa) ===
+  [ok] Analisis limitados al 20% de CPU (valor por defecto: 50%)
+  [ok] Analisis con prioridad baja de CPU
+  [ok] Analisis programados solo cuando la PC esta inactiva
+
+=== Politica de actualizaciones (Security Recommended): las actualizaciones SIGUEN activas ===
+  [ok] PreventDeviceMetadataFromNetwork = 1
+  [ok] DontPromptForWindowsUpdate = 1
+  [ok] DontSearchWindowsUpdate = 1
+  [ok] DriverUpdateWizardWuSearchEnabled = 0
+  [ok] ExcludeWUDriversInQualityUpdate = 1
+  [ok] NoAutoRebootWithLoggedOnUsers = 1
+  [ok] AUPowerManagement = 0
+  [ok] BranchReadinessLevel = 20
+  [ok] DeferFeatureUpdatesPeriodInDays = 365
+  [ok] DeferQualityUpdatesPeriodInDays = 4
+
+=== Limpieza profunda ===
+  [ok] Cache de Edge (no se tocan contrasenas ni sesiones)
+  [ok] Cache de miniaturas
+  [ok] Limpiar C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+
+=== Seguridad extra (sin costo de rendimiento) ===
+  [ok] Defender: bloquear aplicaciones potencialmente no deseadas
+  [ok] SMBv1 desactivado (puede afectar a equipos/NAS muy viejos)
+  [ok] Autorun/Autoplay desactivado en todas las unidades
+  [ok] Asistencia remota desactivada
+
+=== Ahorro extra de RAM (seguro y reversible con la opcion R) ===
+  [ok] StartupBoostEnabled = 0
+  [ok] BackgroundModeEnabled = 0
+  [ok] DisableSearchBoxSuggestions = 1
+  [ok] BingSearchEnabled = 0
+  [ok] BackgroundModeEnabled = 0
+  Nota: Edge/Chrome pueden mostrar 'administrado por tu organizacion'; es normal con estas politicas.
+  Para ver donde se va tu RAM: opcion I (informe) y opcion 9 (programas de inicio).
+
+=== Verificacion de seguridad (todo debe seguir activo) ===
+  Defender: antivirus=True  tiempo real=False
+  Firewall Domain: True
+  Firewall Private: True
+  Firewall Public: True
+  Windows Update: Manual
+
+=== Resumen ===
+  Cambios aplicados: 74   Errores: 0   Avisos: 1
+  Espacio liberado: 0.38 GB
+  Para comparar RAM y arranque, reinicia y usa la opcion I (antes de reiniciar los numeros no sirven).
+  Reinicia la PC para aplicar todos los cambios. Para deshacerlos: opcion R del menu.

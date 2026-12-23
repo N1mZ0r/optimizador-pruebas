@@ -1,0 +1,25 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Informe del equipo ===
+  RAM en uso                  : 2.8 GB
+  Procesos                    : 153 
+  Programas de inicio activos : 3 
+  Espacio libre en disco      : 25.1 GB
+  Ultimo arranque de Windows  : n/d
+
+  Procesos que mas RAM usan (agrupados por nombre; es aproximado porque la memoria compartida se cuenta en cada proceso):
+   svchost                        x83    1302 MB
+   powershell                     x2      300 MB
+   MsMpEng                        x1      196 MB
+   explorer                       x1      162 MB
+   StartMenuExperienceHost        x1      133 MB
+   SearchHost                     x1      114 MB
+   WmiPrvSE                       x4       98 MB
+   Runner.Worker                  x1       97 MB
+   WaAppAgent                     x1       85 MB
+   WindowsTerminal                x1       85 MB
+   taskhostw                      x3       80 MB
+   dwm                            x1       72 MB
+
+=== Resumen ===
+  Listo.

@@ -1,0 +1,10 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Respaldo antes de formatear ===
+  [simulado] Copiar: documentos
+  [simulado] Copiar: escritorio
+  [simulado] Copiar: programas
+  [simulado] Total aproximado: 0.00 GB hacia D:\respaldo_sim
+
+=== Resumen ===
+  Listo.

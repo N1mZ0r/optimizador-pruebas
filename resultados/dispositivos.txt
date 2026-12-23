@@ -1,0 +1,8 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Reparar: Dispositivos con problemas (solo lectura) ===
+  [aviso] VMBUS\{C376C1C3-D276-48D2-90A9-C04748072C60}\{C4E5E7D1-D748-4AFC-979D-683167910A55} (sin clase) - estado: Error
+  Abri el Administrador de dispositivos (devmgmt.msc) para ver el codigo de error de cada uno.
+
+=== Resumen ===
+  Listo.

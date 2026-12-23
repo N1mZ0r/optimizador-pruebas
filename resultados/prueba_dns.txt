@@ -1,0 +1,9 @@
+﻿Sistema detectado: Windows 11 (build 26100)
+
+=== Prueba de bloqueo: AdGuard DNS ===
+  [ok] doubleclick.net : bloqueado
+  [ok] googleadservices.com : bloqueado
+  [ok] example.com : resuelve (172.66.147.243, 104.20.23.154) (sitio normal: debe resolver)
+
+=== Resumen ===
+  Listo.

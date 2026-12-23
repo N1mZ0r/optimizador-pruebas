@@ -1,0 +1,163 @@
+﻿AUDITORIA DE SEGURIDAD - runnervm8z2it - 2026-12-23 00:06 - Windows 11 build 26100 - v2.3.6
+
+--- PROBLEMAS (3) ---
+  * Control de cuentas (UAC) debilitado o apagado  [C1]
+      UAC pide confirmacion antes de cambios importantes. Requiere reiniciar para aplicar.
+      Correccion: Restablece UAC al valor recomendado [seguro]
+  * Proteccion en tiempo real apagada  [C3]
+      Defender no analiza archivos mientras los usas.
+      Correccion: Activa la proteccion en tiempo real [seguro]
+  * Inicio automatico con la contrasena guardada en texto plano
+      La contrasena esta legible en el registro. Desactiva el inicio automatico con netplwiz.
+
+--- PARA REVISAR (14) ---
+  * Autorun/Autoplay no esta bloqueado  [C2]
+      Evita que un USB infectado ejecute programas al conectarlo.
+      Correccion: Desactiva Autorun en todas las unidades [seguro]
+  * Proteccion contra alteraciones (Tamper) apagada
+      Impide que programas maliciosos apaguen Defender. Se activa a mano en Seguridad de Windows > Proteccion antivirus.
+  * Defender tiene 2 exclusion(es)
+      Las exclusiones son un truco habitual del malware, pero tambien hay legitimas (juegos, desarrollo). Quita las que no reconozcas.
+      Ruta: C:\
+      Ruta: D:\
+  * Bloqueo de apps no deseadas (PUA) apagado  [C4]
+      Bloquea adware y programas que se instalan sin que los quieras.
+      Correccion: Activa el bloqueo de apps no deseadas [seguro]
+  * Escritorio remoto activado (con NLA)
+      Si no lo usas, desactivalo en Configuracion > Sistema > Escritorio remoto.
+  * WinRM (administracion remota) en ejecucion
+      Si no administras esta PC a distancia, conviene que este detenido.
+  * DNS: servidor desconocido
+      DNS en uso: fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3, 168.63.129.16
+      No reconocidos: fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3, 168.63.129.16
+      Un DNS cambiado puede desviarte a sitios falsos. Verifica que sea el de tu proveedor o uno que elegiste.
+  * Archivo hosts con 1 entrada(s) personalizada(s)
+      Si usas una lista para bloquear publicidad es normal. Si no, revisalas.
+      10.1.1.99 runnervm8z2it.diyzcuaw0orulmfptgdtk10rmb.gx.internal.cloudapp.net runnervm8z2it
+  * La cuenta Administrador integrada esta activa
+      Suele estar desactivada. Si no la usas, desactivala (cuidado: no lo hagas si es tu unica cuenta de administrador).
+  * 1 programa(s) en escucha sin firma digital
+      Programas escuchando conexiones sin firma digital valida. Pueden ser legitimos, pero reconoce cada uno.
+      dockerd (puertos 53) -> C:\Windows\system32\dockerd.exe
+  * 2 tarea(s) programada(s) sin firma fuera de Windows/Program Files
+      Las tareas programadas son una forma comun de que el malware se reinicie solo.
+      HostedComputeAgent -> C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+      primer -> C:\ProgramData\GitHub\Primer\primer.exe
+  * 2 servicio(s) sin firma fuera de Windows/Program Files
+      Apache -> C:\tools\Apache24\bin\httpd.exe
+      nginx -> C:\ProgramData\Chocolatey\lib\NSSM\tools\nssm.exe
+  * Secure Boot desactivado
+      Se activa desde el BIOS/UEFI. Protege contra malware que se carga antes de Windows.
+  * Asistencia remota permitida  [C6]
+      Permite que alguien se conecte para ayudarte si le das la invitacion. Si no la usas, desactivala.
+      Correccion: Desactiva la asistencia remota [seguro]
+
+--- CORRECTO (20) ---
+  * Windows Update habilitado
+  * Actualizaciones al dia (ultima hace 14 dias)
+  * Sin reinicios pendientes
+  * SmartScreen activo
+  * Firmas de Defender al dia (0 dias)
+  * Firewall activo en los 3 perfiles
+  * Reglas de entrada: solo programas de Windows/Program Files
+  * SMBv1 desactivado
+  * Sin carpetas compartidas propias
+  * Sin proxy configurado
+  * Administradores locales: 1
+  * Cuenta Invitado desactivada
+  * Todas las cuentas activas exigen contrasena
+  * Programas de inicio: todos firmados o de sistema
+  * Winlogon (Shell y Userinit) normal
+  * AppInit_DLLs vacio
+  * Sin suscripciones WMI persistentes
+  * Sin redirecciones de ejecucion (IFEO)
+  * PowerShell 2.0 desactivado
+  * Inicios de sesion fallidos en 24 h: 0
+
+--- INFORMACION (2) ---
+  * LLMNR activo (endurecimiento opcional)  [C5]
+      Se usa para ataques de suplantacion en redes locales. Desactivarlo puede afectar nombres de equipos de la red de casa.
+      Correccion: Desactiva LLMNR [con efecto secundario: se elige a mano]
+  * BitLocker desactivado
+      Cifrar el disco protege ante robo fisico. Requiere TPM o configuracion especial.
+
+--- NO APLICA / NO VERIFICABLE (1) ---
+  * TPM: no disponible en este equipo (no aplica)
+      Sin TPM no hay BitLocker automatico ni Windows 11 oficial. Es una limitacion del hardware, no un fallo.
+
+===== RESULTADO =====
+  Puntaje orientativo: 71/100
+  Problemas: 3   Para revisar: 14   Correctos: 20
+  El puntaje es orientativo: revisa la configuracion, no reemplaza a un antivirus.
+
+===== INVENTARIO (para revision manual) =====
+[Inicio] AzureArcSetup (Equipo) -> C:\Windows\AzureArcSetup\Systray\AzureArcSysTray.exe
+[Inicio] SecurityHealth (Equipo) -> C:\Windows\system32\SecurityHealthSystray.exe
+[Inicio] Service Fabric Local Cluster Manager.lnk (Carpeta Inicio (equipo)) -> C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\Service Fabric Local Cluster Manager.lnk
+[Puerto] 135    ::               svchost                C:\Windows\system32\svchost.exe | Microsoft Windows
+[Puerto] 135    0.0.0.0          svchost                C:\Windows\system32\svchost.exe | Microsoft Windows
+[Puerto] 139    10.1.1.99        System                  | sin ruta
+[Puerto] 139    172.31.112.1     System                  | sin ruta
+[Puerto] 1801   ::               mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 1801   0.0.0.0          mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 2103   ::               mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 2103   0.0.0.0          mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 2105   ::               mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 2105   0.0.0.0          mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 2107   ::               mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 2107   0.0.0.0          mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 2179   ::               vmms                   C:\Windows\system32\vmms.exe | Microsoft Windows
+[Puerto] 2179   0.0.0.0          vmms                   C:\Windows\system32\vmms.exe | Microsoft Windows
+[Puerto] 22     ::               sshd                   C:\Windows\System32\OpenSSH\sshd.exe | Microsoft Windows
+[Puerto] 22     0.0.0.0          sshd                   C:\Windows\System32\OpenSSH\sshd.exe | Microsoft Windows
+[Puerto] 3389   ::               svchost                C:\Windows\System32\svchost.exe | Microsoft Windows
+[Puerto] 3389   0.0.0.0          svchost                C:\Windows\System32\svchost.exe | Microsoft Windows
+[Puerto] 445    ::               System                  | sin ruta
+[Puerto] 47001  ::               System                  | sin ruta
+[Puerto] 49664  ::               lsass                  C:\Windows\system32\lsass.exe | Microsoft Windows
+[Puerto] 49664  0.0.0.0          lsass                  C:\Windows\system32\lsass.exe | Microsoft Windows
+[Puerto] 49665  ::               wininit                 | sin ruta
+[Puerto] 49665  0.0.0.0          wininit                 | sin ruta
+[Puerto] 49666  ::               svchost                C:\Windows\System32\svchost.exe | Microsoft Windows
+[Puerto] 49666  0.0.0.0          svchost                C:\Windows\System32\svchost.exe | Microsoft Windows
+[Puerto] 49667  ::               svchost                C:\Windows\System32\svchost.exe | Microsoft Windows
+[Puerto] 49667  0.0.0.0          svchost                C:\Windows\System32\svchost.exe | Microsoft Windows
+[Puerto] 49668  ::               svchost                C:\Windows\system32\svchost.exe | Microsoft Windows
+[Puerto] 49668  0.0.0.0          svchost                C:\Windows\system32\svchost.exe | Microsoft Windows
+[Puerto] 49670  ::               spoolsv                C:\Windows\System32\spoolsv.exe | Microsoft Windows
+[Puerto] 49670  0.0.0.0          spoolsv                C:\Windows\System32\spoolsv.exe | Microsoft Windows
+[Puerto] 49672  ::               mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 49672  0.0.0.0          mqsvc                  C:\Windows\system32\mqsvc.exe | Microsoft Windows
+[Puerto] 49687  ::               services                | sin ruta
+[Puerto] 49687  0.0.0.0          services                | sin ruta
+[Puerto] 53     172.31.112.1     dockerd                C:\Windows\system32\dockerd.exe | SIN FIRMA VALIDA (NotSigned)
+[Puerto] 5985   ::               System                  | sin ruta
+[Puerto] 5986   ::               System                  | sin ruta
+[Puerto] 80     ::               System                  | sin ruta
+[Servicio] Apache (Stopped) -> "C:\tools\Apache24\bin\httpd.exe" -k runservice
+[Servicio] edgeupdate (Stopped) -> "C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe" /svc
+[Servicio] edgeupdatem (Stopped) -> "C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe" /medsvc
+[Servicio] FabricHostSvc (Stopped) -> "C:\Program Files\Microsoft Service Fabric\bin\FabricHost.exe"
+[Servicio] GoogleChromeElevationService (Stopped) -> "C:\Program Files\Google\Chrome\Application\159.0.8154.59\elevation_service.exe"
+[Servicio] GoogleUpdaterInternalService159.0.8140.0 (Stopped) -> "C:\Program Files (x86)\Google\GoogleUpdater\159.0.8140.0\updater.exe" --system --windows-service --service=update-internal
+[Servicio] GoogleUpdaterService159.0.8140.0 (Stopped) -> "C:\Program Files (x86)\Google\GoogleUpdater\159.0.8140.0\updater.exe" --system --windows-service --service=update
+[Servicio] MDCoreSvc (Running) -> "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpDefenderCoreService.exe"
+[Servicio] MicrosoftEdgeElevationService (Stopped) -> "C:\Program Files (x86)\Microsoft\Edge\Application\159.0.4402.55\elevation_service.exe"
+[Servicio] MongoDB (Stopped) -> "C:\Program Files\MongoDB\Server\7.0\bin\mongod.exe" --config "C:\Program Files\MongoDB\Server\7.0\bin\mongod.cfg" --service
+[Servicio] MozillaMaintenance (Stopped) -> "C:\Program Files (x86)\Mozilla Maintenance Service\maintenanceservice.exe"
+[Servicio] nginx (Stopped) -> C:\ProgramData\Chocolatey\lib\NSSM\tools\nssm.exe
+[Servicio] postgresql-x64-17 (Stopped) -> "C:\Program Files\PostgreSQL\17\bin\pg_ctl.exe" runservice -N "postgresql-x64-17" -D "C:\PostgreSQL\17\data" -w
+[Servicio] RdAgent (Running) -> C:\WindowsAzure\GuestAgent_2.7.41491.1243_2026-12-13_210341\WaAppAgent.exe
+[Servicio] Sense (Stopped) -> "C:\Program Files\Windows Defender Advanced Threat Protection\MsSense.exe"
+[Servicio] SQLWriter (Running) -> "C:\Program Files\Microsoft SQL Server\90\Shared\sqlwriter.exe"
+[Servicio] VSInstallerElevationService (Stopped) -> "C:\Program Files (x86)\Microsoft Visual Studio\Installer\VSInstallerElevationService.exe"
+[Servicio] VSStandardCollectorService150 (Stopped) -> "C:\Program Files (x86)\Microsoft Visual Studio\Shared\Common\DiagnosticsHub.Collection.Service\StandardCollector.Service.exe"
+[Servicio] WdNisSvc (Stopped) -> "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\NisSrv.exe"
+[Servicio] WinDefend (Running) -> "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MsMpEng.exe"
+[Servicio] WindowsAzureGuestAgent (Running) -> C:\WindowsAzure\GuestAgent_2.7.41491.1243_2026-12-13_210341\WindowsAzureGuestAgent.exe
+[Servicio] WMPNetworkSvc (Stopped) -> "C:\Program Files\Windows Media Player\wmpnetwk.exe"
+[Servicio] WSLService (Running) -> "C:\Program Files\WSL\wslservice.exe"
+[Tarea] \GoogleSystem\GoogleUpdater\GoogleUpdaterTaskSystem159.0.8140.0{42715102-4209-4064-950A-013C35159F18} -> "C:\Program Files (x86)\Google\GoogleUpdater\159.0.8140.0\updater.exe" --wake --system
+[Tarea] \HostedComputeAgent -> C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent 
+[Tarea] \Mozilla\Firefox Default Browser Agent 308046B0AF4A39CB -> C:\Program Files\Mozilla Firefox\default-browser-agent.exe do-task "308046B0AF4A39CB"
+[Tarea] \primer -> C:\ProgramData\GitHub\Primer\primer.exe 
